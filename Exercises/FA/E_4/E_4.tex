@@ -1,0 +1,422 @@
+%---------------------------------------------------
+% !TEX program = xelatex
+% کلاس سند: article برای اسناد متنی، با اندازه کاغذ A4 و فونت پایه 16
+\documentclass[a4paper,16pt]{article}
+
+% بسته‌های ریاضی برای معادلات و نمادهای پیشرفته
+\usepackage{amsmath, amssymb, amstext, siunitx}
+
+% بسته رنگ برای استفاده از رنگ در متن یا محیط‌ها
+\usepackage{xcolor}
+
+% بسته گرافیک برای درج تصاویر
+\usepackage{graphicx}
+
+% تنظیمات حاشیه صفحه
+\usepackage{geometry}
+
+% بسته لینک‌دهی (هایپرلینک‌ها)
+\usepackage{hyperref}
+
+% بسته صفحه‌آرایی برای تنظیم هدر و فوتر
+\usepackage{fancyhdr}
+
+% بسته تنظیم فهرست‌ها
+\usepackage{enumitem}
+
+% بسته xepersian برای پشتیبانی از زبان فارسی با XeLaTeX
+\usepackage{xepersian}
+
+% تعیین فونت فارسی (فونت‌ها از پوشه Fonts کنار همین فایل خوانده می‌شوند؛ مسیر برای کامپایل محلی و Overleaf هر دو کار می‌کند)
+\IfFileExists{./Fonts/BNAZANIN.TTF}{\def\fontdir{./Fonts/}\def\imgdir{../../../images/image-E_4/}}{\def\fontdir{./Exercises/FA/E_4/Fonts/}\def\imgdir{./images/image-E_4/}}
+\settextfont[Path=\fontdir, Extension=.TTF, BoldFont=BNAZNNBD]{BNAZANIN}
+
+% تنظیم اندازه حاشیه‌ها از هر طرف برابر با 1 اینچ
+\geometry{margin=1in}
+
+% تنظیمات لینک‌ها
+\hypersetup{
+        colorlinks=true,
+        linkcolor=black,
+        urlcolor=blue
+}
+
+% تنظیم سبک fancy برای سربرگ و پاورقی
+\pagestyle{fancy}
+\fancyhf{}
+
+% سمت چپ هدر: مشخص‌کننده سری تمرین و نام درس
+\lhead{تمرین سری چهارم ـ ریاضی فیزیک ۱}
+
+% وسط هدر: نام دانشکده
+\chead{دانشکده فیزیک دانشگاه صنعتی خواجه نصیرالدین طوسی}
+
+% سمت راست هدر: تاریخ روز به‌صورت خودکار
+\rhead{\today}
+
+% پایین صفحه: شماره صفحه
+\cfoot{\thepage}
+
+% تنظیمات تکمیلی صفحه‌آرایی
+\setlength{\headheight}{20pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% تنظیم فاصله‌های فهرست شماره‌گذاری‌شده
+\setlist[enumerate]{
+        itemsep=4pt,
+        topsep=4pt
+}
+
+%---------------------------------------------------
+% شروع سند
+\begin{document}
+
+        % صفحه عنوان (بدون هدر و فوتر)
+        \thispagestyle{empty}
+
+        \begin{center}
+
+                % لوگوی دانشگاه
+                \includegraphics[width=0.5\textwidth]{\imgdir image-1.png}\\[10pt]
+
+                % عنوان سند
+                \textbf{\LARGE عنوان: تمرین سری چهارم}\\[20pt]
+
+                % نیم‌سال تحصیلی
+                \textbf{\LARGE نیم‌سال تحصیلی: ۴۰۵۱}\\[10pt]
+
+                % نام مدرس درس
+                \textbf{\Large مدرس: دکتر مقدسین}\\[10pt]
+
+                % مبحث تمرین
+                \textbf{\Large مبحث تمرین: مختصات خمیده‌خط، عملگرهای دیفرانسیلی و مختصات استوانه‌ای}\\[10pt]
+
+                % مهلت تحویل تمرین
+                \textbf{\Large مهلت تحویل: ۲۷ آذر}
+
+        \end{center}
+
+        % صفحه جدید برای ادامه سند
+        \newpage
+
+        % ایجاد فهرست مطالب
+        \tableofcontents
+
+        \newpage
+
+        %===================================================
+        % سؤال اول
+        %===================================================
+
+        \section{بردارهای پایه هم‌وردا و پادوردا}
+
+        فرض کنید \(q_1,q_2,q_3\) مختصات خمیده‌خط دلخواهی باشند و
+        \(\mathbf{r}=\mathbf{r}(q_1,q_2,q_3)\). بردارهای پایه
+        هم‌وردا و پادوردا (دوگان) را به صورت زیر تعریف می‌کنیم:
+        \[
+        \mathbf{e}_i=\frac{\partial\mathbf{r}}{\partial q_i},
+        \qquad
+        \mathbf{e}^{\,i}=\nabla q_i.
+        \]
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item نشان دهید که
+                \(\mathbf{e}_i\cdot\mathbf{e}^{\,j}=\delta_i^{\,j}\).
+
+                \item نشان دهید که
+                \[
+                \mathbf{e}^{\,1}
+                =
+                \frac{\mathbf{e}_2\times\mathbf{e}_3}
+                {\mathbf{e}_1\cdot(\mathbf{e}_2\times\mathbf{e}_3)},
+                \]
+                و روابط مشابه برای \(\mathbf{e}^{\,2}\) و \(\mathbf{e}^{\,3}\) را
+                با جایگشت چرخشی اندیس‌ها بنویسید.
+
+                \item اگر دستگاه مختصات قائم باشد و
+                \(h_i=|\mathbf{e}_i|\) ضرایب مقیاس باشند، نشان دهید که
+                \(\mathbf{e}^{\,i}=\hat{\mathbf{e}}_i/h_i\)
+                که در آن \(\hat{\mathbf{e}}_i\) بردار یکه در راستای
+                \(\mathbf{e}_i\) است.
+        \end{enumerate}
+
+        \medskip
+
+        %===================================================
+        % سؤال دوم
+        %===================================================
+
+        \section{مختصات استوانه‌ای سهمی‌گون}
+
+        مختصات استوانه‌ای سهمی‌گون \((u,v,z)\) با روابط زیر تعریف می‌شود:
+        \[
+        x=\frac{1}{2}\left(u^2-v^2\right),
+        \qquad
+        y=uv,
+        \qquad
+        z=z.
+        \]
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item ضرایب مقیاس \(h_u\)، \(h_v\) و \(h_z\) را به دست آورید.
+
+                \item نشان دهید که این دستگاه مختصات قائم است.
+
+                \item نشان دهید که منحنی‌های \(u=\text{\lr{const}}\) و
+                \(v=\text{\lr{const}}\) در صفحه \(xy\) سهمی‌اند و معادله
+                هر کدام را برحسب \(x\) و \(y\) بنویسید.
+
+                \item بردارهای یکه \(\hat{\mathbf{e}}_u\) و
+                \(\hat{\mathbf{e}}_v\) را برحسب \(\mathbf{e}_x\) و
+                \(\mathbf{e}_y\) بنویسید.
+        \end{enumerate}
+
+        \medskip
+
+        %===================================================
+        % سؤال سوم
+        %===================================================
+
+        \section{گرادیان و دیورژانس در مختصات خمیده‌خط قائم}
+
+        در یک دستگاه مختصات خمیده‌خط قائم با مختصات
+        \(q_1,q_2,q_3\) و ضرایب مقیاس \(h_1,h_2,h_3\):
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item با استفاده از رابطه
+                \(d\psi=\nabla\psi\cdot d\mathbf{r}\) نشان دهید که
+                \[
+                \nabla\psi
+                =
+                \sum_{i=1}^{3}
+                \frac{1}{h_i}\frac{\partial\psi}{\partial q_i}\,
+                \hat{\mathbf{e}}_i.
+                \]
+
+                \item با محاسبه شار میدان \(\mathbf{V}\) از سطح یک
+                المان حجم بی‌نهایت کوچک نشان دهید که
+                \[
+                \nabla\cdot\mathbf{V}
+                =
+                \frac{1}{h_1h_2h_3}
+                \left[
+                \frac{\partial}{\partial q_1}\left(h_2h_3V_1\right)
+                +\frac{\partial}{\partial q_2}\left(h_3h_1V_2\right)
+                +\frac{\partial}{\partial q_3}\left(h_1h_2V_3\right)
+                \right].
+                \]
+        \end{enumerate}
+
+        \medskip
+
+        %===================================================
+        % سؤال چهارم
+        %===================================================
+
+        \section{لاپلاسین در مختصات خمیده‌خط}
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item با ترکیب نتایج سؤال قبل ثابت کنید که در دستگاه
+                قائم
+                \[
+                \nabla^2\psi
+                =
+                \frac{1}{h_1h_2h_3}
+                \sum_{i=1}^{3}
+                \frac{\partial}{\partial q_i}
+                \left(
+                \frac{h_1h_2h_3}{h_i^2}
+                \frac{\partial\psi}{\partial q_i}
+                \right).
+                \]
+
+                \item نشان دهید که در مختصات استوانه‌ای سهمی‌گون
+                \[
+                \nabla^2\psi
+                =
+                \frac{1}{u^2+v^2}
+                \left(
+                \frac{\partial^2\psi}{\partial u^2}
+                +\frac{\partial^2\psi}{\partial v^2}
+                \right)
+                +\frac{\partial^2\psi}{\partial z^2}.
+                \]
+
+                \item با استفاده از رابطه قسمت قبل نشان دهید که توابع
+                \(\psi=uv\) و \(\psi=u^2-v^2\) معادله لاپلاس را ارضا
+                می‌کنند و آن‌ها را برحسب \(x\) و \(y\) بنویسید.
+        \end{enumerate}
+
+        \medskip
+
+        %===================================================
+        % سؤال پنجم
+        %===================================================
+
+        \section{دستگاه دکارتی قائم و دوران محورها}
+
+        دستگاه دکارتی \((x',y',z')\) از دوران دستگاه \((x,y,z)\)
+        به اندازه زاویه \(\theta\) حول محور \(z\) به دست می‌آید:
+        \[
+        x'=x\cos\theta+y\sin\theta,
+        \qquad
+        y'=-x\sin\theta+y\cos\theta,
+        \qquad
+        z'=z.
+        \]
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item نشان دهید که ضرایب مقیاس در هر دو دستگاه برابر یک است.
+
+                \item نشان دهید که مولفه‌های گرادیان هر تابع اسکالر
+                \(\psi\) مانند مولفه‌های یک بردار تحت این دوران تبدیل
+                می‌شوند، یعنی
+                \[
+                \frac{\partial\psi}{\partial x'}
+                =
+                \cos\theta\,\frac{\partial\psi}{\partial x}
+                +\sin\theta\,\frac{\partial\psi}{\partial y}.
+                \]
+
+                \item نشان دهید که لاپلاسین تحت این دوران پایاست:
+                \[
+                \frac{\partial^2\psi}{\partial x'^2}
+                +\frac{\partial^2\psi}{\partial y'^2}
+                +\frac{\partial^2\psi}{\partial z'^2}
+                =
+                \frac{\partial^2\psi}{\partial x^2}
+                +\frac{\partial^2\psi}{\partial y^2}
+                +\frac{\partial^2\psi}{\partial z^2}.
+                \]
+        \end{enumerate}
+
+        \medskip
+
+        %===================================================
+        % سؤال ششم
+        %===================================================
+
+        \section{بردارهای یکه، سرعت و شتاب در مختصات استوانه‌ای}
+
+        مختصات استوانه‌ای \((\rho,\varphi,z)\) با روابط
+        \(x=\rho\cos\varphi\)، \(y=\rho\sin\varphi\) و \(z=z\) تعریف می‌شود.
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item ضرایب مقیاس و بردارهای یکه
+                \(\hat{\mathbf{e}}_\rho\)، \(\hat{\mathbf{e}}_\varphi\) و
+                \(\hat{\mathbf{e}}_z\) را برحسب \(\mathbf{e}_x\) و
+                \(\mathbf{e}_y\) و \(\mathbf{e}_z\) به دست آورید.
+
+                \item نشان دهید که
+                \[
+                \frac{\partial\hat{\mathbf{e}}_\rho}{\partial\varphi}
+                =\hat{\mathbf{e}}_\varphi,
+                \qquad
+                \frac{\partial\hat{\mathbf{e}}_\varphi}{\partial\varphi}
+                =-\hat{\mathbf{e}}_\rho.
+                \]
+
+                \item نشان دهید که سرعت و شتاب ذره‌ای که در این مختصات
+                حرکت می‌کند به صورت زیر است:
+                \[
+                \mathbf{v}
+                =\dot\rho\,\hat{\mathbf{e}}_\rho
+                +\rho\dot\varphi\,\hat{\mathbf{e}}_\varphi
+                +\dot z\,\hat{\mathbf{e}}_z,
+                \]
+                \[
+                \mathbf{a}
+                =\left(\ddot\rho-\rho\dot\varphi^2\right)\hat{\mathbf{e}}_\rho
+                +\left(\rho\ddot\varphi+2\dot\rho\dot\varphi\right)\hat{\mathbf{e}}_\varphi
+                +\ddot z\,\hat{\mathbf{e}}_z.
+                \]
+
+                \item برای حرکت مارپیچی
+                \(\rho=\rho_0\)، \(\varphi=\omega t\) و \(z=ut\)
+                (با \(\rho_0\)، \(\omega\) و \(u\) ثابت)
+                سرعت و شتاب را به دست آورید.
+        \end{enumerate}
+
+        \medskip
+
+        %===================================================
+        % سؤال هفتم
+        %===================================================
+
+        \section{عملگرهای دیفرانسیلی در مختصات استوانه‌ای}
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item برای میدان برداری
+                \[
+                \mathbf{V}
+                =\rho z\,\hat{\mathbf{e}}_\rho
+                +\rho^2\,\hat{\mathbf{e}}_\varphi
+                +z^2\,\hat{\mathbf{e}}_z,
+                \]
+                مقادیر \(\nabla\cdot\mathbf{V}\) و
+                \(\nabla\times\mathbf{V}\) را در مختصات استوانه‌ای
+                محاسبه کنید.
+
+                \item لاپلاسین تابع اسکالر
+                \(\psi=\rho^2z+\rho^{-1}\cos\varphi\)
+                را به دست آورید.
+
+                \item نشان دهید که \(\ln\rho\) در ناحیه \(\rho\neq0\)
+                معادله لاپلاس را ارضا می‌کند و بردار
+                \(\hat{\mathbf{e}}_\varphi/\rho\) در این ناحیه
+                کرل صفر دارد.
+        \end{enumerate}
+
+        \medskip
+
+        %===================================================
+        % سؤال هشتم
+        %===================================================
+
+        \section{المان حجم و گشتاور لختی استوانه}
+
+        استوانه‌ای توپر با شعاع \(R\)، ارتفاع \(H\) و چگالی یکنواخت
+        \(\sigma\) را در نظر بگیرید که محور آن بر محور \(z\) منطبق است.
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item با استفاده از ضرایب مقیاس نشان دهید که المان حجم
+                در مختصات استوانه‌ای \(dV=\rho\,d\rho\,d\varphi\,dz\) است.
+
+                \item جرم کل \(M\) و گشتاور لختی
+                \(I_z=\sigma\int\rho^2\,dV\) استوانه را محاسبه کنید و
+                نشان دهید که \(I_z=\frac{1}{2}MR^2\).
+        \end{enumerate}
+
+        \newpage
+
+        %===================================================
+        % سؤال نهم ـ امتیازی
+        %===================================================
+
+        \section{استخراج کرل در مختصات خمیده‌خط}
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item در یک دستگاه قائم نشان دهید که
+                \(\mathbf{V}=\sum_i V_i\hat{\mathbf{e}}_i=\sum_i h_iV_i\nabla q_i\).
+
+                \item با استفاده از رابطه
+                \(\nabla\times(f\nabla q_1)=\nabla f\times\nabla q_1\)
+                و نتیجه سؤال اول ثابت کنید که
+                \[
+                \nabla\times\mathbf{V}
+                =
+                \frac{1}{h_1h_2h_3}
+                \begin{vmatrix}
+                        h_1\hat{\mathbf{e}}_1 & h_2\hat{\mathbf{e}}_2 & h_3\hat{\mathbf{e}}_3\\[4pt]
+                        \dfrac{\partial}{\partial q_1} & \dfrac{\partial}{\partial q_2} & \dfrac{\partial}{\partial q_3}\\[8pt]
+                        h_1V_1 & h_2V_2 & h_3V_3
+                \end{vmatrix}.
+                \]
+
+                \item از رابطه قسمت قبل برای بازیابی کرل در مختصات
+                استوانه‌ای استفاده کنید و نتیجه را با جواب
+                قسمت (الف) سؤال هفتم مقایسه کنید.
+        \end{enumerate}
+
+\end{document}
