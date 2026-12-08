@@ -1,0 +1,407 @@
+%---------------------------------------------------
+% !TEX program = xelatex
+% کلاس سند: article برای اسناد متنی، با اندازه کاغذ A4 و فونت پایه 16
+\documentclass[a4paper,16pt]{article}
+
+% بسته‌های ریاضی برای معادلات و نمادهای پیشرفته
+\usepackage{amsmath, amssymb, amstext, siunitx}
+
+% بسته رنگ برای استفاده از رنگ در متن یا محیط‌ها
+\usepackage{xcolor}
+
+% بسته گرافیک برای درج تصاویر
+\usepackage{graphicx}
+
+% تنظیمات حاشیه صفحه
+\usepackage{geometry}
+
+% بسته لینک‌دهی (هایپرلینک‌ها)
+\usepackage{hyperref}
+
+% بسته صفحه‌آرایی برای تنظیم هدر و فوتر
+\usepackage{fancyhdr}
+
+% بسته تنظیم فهرست‌ها
+\usepackage{enumitem}
+
+% بسته xepersian برای پشتیبانی از زبان فارسی با XeLaTeX
+\usepackage{xepersian}
+
+% تعیین فونت فارسی (فونت‌ها از پوشه Fonts کنار همین فایل خوانده می‌شوند؛ مسیر برای کامپایل محلی و Overleaf هر دو کار می‌کند)
+\IfFileExists{./Fonts/BNAZANIN.TTF}{\def\fontdir{./Fonts/}\def\imgdir{../../../images/image-E_5/}}{\def\fontdir{./Exercises/FA/E_5/Fonts/}\def\imgdir{./images/image-E_5/}}
+\settextfont[Path=\fontdir, Extension=.TTF, BoldFont=BNAZNNBD]{BNAZANIN}
+
+% تنظیم اندازه حاشیه‌ها از هر طرف برابر با 1 اینچ
+\geometry{margin=1in}
+
+% تنظیمات لینک‌ها
+\hypersetup{
+        colorlinks=true,
+        linkcolor=black,
+        urlcolor=blue
+}
+
+% تنظیم سبک fancy برای سربرگ و پاورقی
+\pagestyle{fancy}
+\fancyhf{}
+
+% سمت چپ هدر: مشخص‌کننده سری تمرین و نام درس
+\lhead{تمرین سری پنجم ـ ریاضی فیزیک ۱}
+
+% وسط هدر: نام دانشکده
+\chead{دانشکده فیزیک دانشگاه صنعتی خواجه نصیرالدین طوسی}
+
+% سمت راست هدر: تاریخ روز به‌صورت خودکار
+\rhead{\today}
+
+% پایین صفحه: شماره صفحه
+\cfoot{\thepage}
+
+% تنظیمات تکمیلی صفحه‌آرایی
+\setlength{\headheight}{20pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% تنظیم فاصله‌های فهرست شماره‌گذاری‌شده
+\setlist[enumerate]{
+        itemsep=4pt,
+        topsep=4pt
+}
+
+%---------------------------------------------------
+% شروع سند
+\begin{document}
+
+        % صفحه عنوان (بدون هدر و فوتر)
+        \thispagestyle{empty}
+
+        \begin{center}
+
+                % لوگوی دانشگاه
+                \includegraphics[width=0.5\textwidth]{\imgdir image-1.png}\\[10pt]
+
+                % عنوان سند
+                \textbf{\LARGE عنوان: تمرین سری پنجم}\\[20pt]
+
+                % نیم‌سال تحصیلی
+                \textbf{\LARGE نیم‌سال تحصیلی: ۴۰۵۱}\\[10pt]
+
+                % نام مدرس درس
+                \textbf{\Large مدرس: دکتر مقدسین}\\[10pt]
+
+                % مبحث تمرین
+                \textbf{\Large مبحث تمرین: مختصات کروی، جداسازی متغیرها، دترمینان‌ها و ماتریس‌ها}\\[10pt]
+
+                % مهلت تحویل تمرین
+                \textbf{\Large مهلت تحویل: ۷ دی}
+
+        \end{center}
+
+        % صفحه جدید برای ادامه سند
+        \newpage
+
+        % ایجاد فهرست مطالب
+        \tableofcontents
+
+        \newpage
+
+        %===================================================
+        % سؤال اول
+        %===================================================
+
+        \section{ضرایب مقیاس و بردارهای یکه در مختصات کروی}
+
+        مختصات قطبی کروی \((r,\theta,\varphi)\) با روابط زیر تعریف می‌شود:
+        \[
+        x=r\sin\theta\cos\varphi,
+        \qquad
+        y=r\sin\theta\sin\varphi,
+        \qquad
+        z=r\cos\theta.
+        \]
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item ضرایب مقیاس را به دست آورید و نشان دهید که
+                \(h_r=1\)، \(h_\theta=r\) و \(h_\varphi=r\sin\theta\).
+
+                \item بردارهای یکه \(\hat{\mathbf{e}}_r\)،
+                \(\hat{\mathbf{e}}_\theta\) و \(\hat{\mathbf{e}}_\varphi\) را
+                برحسب \(\mathbf{e}_x\)، \(\mathbf{e}_y\) و \(\mathbf{e}_z\)
+                بنویسید و نشان دهید که یکامتعامدند و
+                \(\hat{\mathbf{e}}_r\times\hat{\mathbf{e}}_\theta=\hat{\mathbf{e}}_\varphi\).
+
+                \item نشان دهید که
+                \[
+                \frac{\partial\hat{\mathbf{e}}_r}{\partial\theta}
+                =\hat{\mathbf{e}}_\theta,
+                \qquad
+                \frac{\partial\hat{\mathbf{e}}_r}{\partial\varphi}
+                =\sin\theta\,\hat{\mathbf{e}}_\varphi,
+                \]
+                \[
+                \frac{\partial\hat{\mathbf{e}}_\theta}{\partial\varphi}
+                =\cos\theta\,\hat{\mathbf{e}}_\varphi,
+                \qquad
+                \frac{\partial\hat{\mathbf{e}}_\varphi}{\partial\varphi}
+                =-\sin\theta\,\hat{\mathbf{e}}_r-\cos\theta\,\hat{\mathbf{e}}_\theta.
+                \]
+        \end{enumerate}
+
+        \medskip
+
+        %===================================================
+        % سؤال دوم
+        %===================================================
+
+        \section{انرژی جنبشی و تکانه زاویه‌ای در مختصات کروی}
+
+        ذره‌ای به جرم \(m\) در مختصات کروی حرکت می‌کند.
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item مربع عنصر خط \(ds^2\) را به دست آورید و نشان دهید که
+                انرژی جنبشی ذره برابر است با
+                \[
+                T=\frac{1}{2}m
+                \left(
+                \dot r^2+r^2\dot\theta^2+r^2\sin^2\theta\,\dot\varphi^2
+                \right).
+                \]
+
+                \item بردار تکانه زاویه‌ای \(\mathbf{L}=m\,\mathbf{r}\times\mathbf{v}\)
+                را برحسب بردارهای یکه کروی محاسبه کنید و نشان دهید که
+                \[
+                \mathbf{L}
+                =mr^2
+                \left(
+                \dot\theta\,\hat{\mathbf{e}}_\varphi
+                -\sin\theta\,\dot\varphi\,\hat{\mathbf{e}}_\theta
+                \right).
+                \]
+
+                \item نشان دهید که
+                \(L_z=mr^2\sin^2\theta\,\dot\varphi\) و
+                \(|\mathbf{L}|^2=m^2r^4\left(\dot\theta^2+\sin^2\theta\,\dot\varphi^2\right)\).
+        \end{enumerate}
+
+        \medskip
+
+        %===================================================
+        % سؤال سوم
+        %===================================================
+
+        \section{عملگرهای دیفرانسیلی توابع شعاعی}
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item برای میدان برداری
+                \(\mathbf{V}=r^n\,\hat{\mathbf{e}}_r\) نشان دهید که
+                \[
+                \nabla\cdot\mathbf{V}=(n+2)\,r^{n-1},
+                \qquad
+                \nabla\times\mathbf{V}=0.
+                \]
+
+                \item نشان دهید که \(\nabla^2 r^n=n(n+1)\,r^{n-2}\) و
+                مشخص کنید به ازای چه مقادیری از \(n\) تابع \(r^n\)
+                در ناحیه \(r\neq0\) هارمونیک است.
+
+                \item نشان دهید که
+                \(\nabla\cdot\left(\hat{\mathbf{e}}_r/r^2\right)=0\)
+                برای \(r\neq0\)، ولی شار این میدان از سطح هر کره
+                به شعاع \(R\) به مرکز مبدأ برابر \(4\pi\) و مستقل از
+                \(R\) است. این نتیجه را توضیح دهید.
+        \end{enumerate}
+
+        \medskip
+
+        %===================================================
+        % سؤال چهارم
+        %===================================================
+
+        \section{انتگرال‌گیری در مختصات کروی}
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item نشان دهید که المان حجم در مختصات کروی
+                \(dV=r^2\sin\theta\,dr\,d\theta\,d\varphi\) است و
+                حجم کره‌ای به شعاع \(R\) را به دست آورید.
+
+                \item گشتاور لختی کره‌ای توپر با جرم \(M\)، شعاع \(R\) و
+                چگالی یکنواخت را حول یک قطر آن محاسبه کنید و نشان دهید
+                که \(I=\frac{2}{5}MR^2\).
+
+                \item اگر \(d\Omega=\sin\theta\,d\theta\,d\varphi\) المان
+                زاویه فضایی باشد و \(\hat{\mathbf{n}}=\hat{\mathbf{e}}_r\)،
+                نشان دهید که
+                \[
+                \int n_in_j\,d\Omega=\frac{4\pi}{3}\,\delta_{ij},
+                \qquad
+                i,j=x,y,z.
+                \]
+        \end{enumerate}
+
+        \medskip
+
+        %===================================================
+        % سؤال پنجم
+        %===================================================
+
+        \section{جداسازی متغیرها در مختصات دکارتی}
+
+        معادله لاپلاس دوبعدی \(\nabla^2\psi=0\) را در ناحیه مستطیلی
+        \(0<x<a\) و \(0<y<b\) در نظر بگیرید.
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item با فرض \(\psi(x,y)=X(x)Y(y)\) معادله را به دو
+                معادله دیفرانسیل معمولی جدا کنید و ثابت جداسازی را
+                به صورت \(-k^2\) بگیرید.
+
+                \item با اعمال شرایط مرزی
+                \(\psi(0,y)=\psi(a,y)=\psi(x,0)=0\) نشان دهید که
+                جواب‌های مجاز به صورت
+                \[
+                \psi_n(x,y)=\sin\frac{n\pi x}{a}\,\sinh\frac{n\pi y}{a},
+                \qquad n=1,2,3,\dots
+                \]
+                هستند و جواب عمومی را بنویسید.
+
+                \item اگر شرط مرزی چهارم
+                \(\psi(x,b)=V_0\sin\dfrac{3\pi x}{a}\) باشد،
+                جواب \(\psi(x,y)\) را کاملاً مشخص کنید.
+        \end{enumerate}
+
+        \medskip
+
+        %===================================================
+        % سؤال ششم
+        %===================================================
+
+        \section{محاسبه دترمینان}
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item با استفاده از خواص دترمینان (عملیات سطری) نشان دهید که
+                \[
+                \begin{vmatrix}
+                        1&a&a^2\\
+                        1&b&b^2\\
+                        1&c&c^2
+                \end{vmatrix}
+                =(b-a)(c-a)(c-b).
+                \]
+
+                \item دترمینان ماتریس زیر را محاسبه کنید:
+                \[
+                \begin{vmatrix}
+                        1&2&3&4\\
+                        2&3&4&1\\
+                        3&4&1&2\\
+                        4&1&2&3
+                \end{vmatrix}.
+                \]
+
+                \item نشان دهید که اگر دو سطر یک ماتریس با هم برابر باشند
+                دترمینان آن صفر است و با جابه‌جایی دو سطر، دترمینان
+                علامتش را عوض می‌کند.
+        \end{enumerate}
+
+        \medskip
+
+        %===================================================
+        % سؤال هفتم
+        %===================================================
+
+        \section{جبر ماتریس‌ها}
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item برای ماتریس‌های مربعی \(A\) و \(B\) ثابت کنید:
+                \[
+                (AB)^T=B^TA^T,
+                \qquad
+                (AB)^{-1}=B^{-1}A^{-1}.
+                \]
+
+                \item نشان دهید که
+                \(\operatorname{tr}(AB)=\operatorname{tr}(BA)\) و از آن
+                نتیجه بگیرید که
+                \(\operatorname{tr}(ABC)=\operatorname{tr}(BCA)\) و رد
+                هر جابه‌جاگر \([A,B]=AB-BA\) صفر است.
+
+                \item وارون ماتریس زیر را به روش ماتریس کهاد (ماتریس
+                همسازه‌ها) به دست آورید:
+                \[
+                A=
+                \begin{pmatrix}
+                        1&2&0\\
+                        0&1&3\\
+                        0&0&1
+                \end{pmatrix}.
+                \]
+        \end{enumerate}
+
+        \medskip
+
+        %===================================================
+        % سؤال هشتم
+        %===================================================
+
+        \section{ماتریس‌های متعامد}
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item نشان دهید که اگر \(O\) متعامد باشد
+                (\(O^TO=I\))، دترمینان آن \(\pm1\) است و برای هر بردار
+                \(\mathbf{x}\) داریم \(|O\mathbf{x}|=|\mathbf{x}|\).
+
+                \item نشان دهید که حاصل‌ضرب دو ماتریس متعامد و وارون
+                یک ماتریس متعامد، متعامدند.
+
+                \item متعامد بودن ماتریس زیر را بررسی و دترمینان آن را
+                محاسبه کنید:
+                \[
+                A=\frac{1}{3}
+                \begin{pmatrix}
+                        1&2&2\\
+                        2&1&-2\\
+                        2&-2&1
+                \end{pmatrix}.
+                \]
+
+                \item نشان دهید که در هر ماتریس متعامد \(3\times3\) با
+                دترمینان \(+1\)، هر درایه برابر با همسازه (کهاد علامت‌دار)
+                خودش است. این رابطه را برای ماتریس \(-A\) بررسی کنید.
+        \end{enumerate}
+
+        \newpage
+
+        %===================================================
+        % سؤال نهم ـ امتیازی
+        %===================================================
+
+        \section{جداسازی متغیرها در مختصات کروی}
+
+        معادله لاپلاس \(\nabla^2\psi=0\) را در مختصات کروی برای
+        تابعی که به \(\varphi\) وابسته نیست، یعنی
+        \(\psi=\psi(r,\theta)\)، در نظر بگیرید.
+
+        \begin{enumerate}[label=\textbf{\alph*)}]
+                \item با فرض \(\psi=R(r)\Theta(\theta)\) معادله را جدا کنید و
+                با تعریف ثابت جداسازی \(l(l+1)\) و تغییر متغیر
+                \(\xi=\cos\theta\) نشان دهید که بخش زاویه‌ای به معادله
+                لژاندر
+                \[
+                \frac{d}{d\xi}\left[(1-\xi^2)\frac{d\Theta}{d\xi}\right]
+                +l(l+1)\,\Theta=0
+                \]
+                تبدیل می‌شود.
+
+                \item نشان دهید که جواب‌های شعاعی \(r^l\) و \(r^{-(l+1)}\)
+                هستند و جواب عمومی را بنویسید:
+                \[
+                \psi(r,\theta)
+                =\sum_{l=0}^{\infty}
+                \left(A_lr^l+B_lr^{-(l+1)}\right)P_l(\cos\theta).
+                \]
+
+                \item برای \(l=0,1,2\) چندجمله‌ای‌های
+                \(P_l(\xi)\) را بیابید و تحقیق کنید که معادله لژاندر را
+                ارضا می‌کنند.
+        \end{enumerate}
+
+\end{document}
